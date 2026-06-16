@@ -64,9 +64,15 @@ public:
     void DeleteGameResult(int32 targetId);
 
 public:
-    // ADD/UPDATE/DELETE 사용할 델리게이트
+    // ADD 사용할 델리게이트
     UPROPERTY(BlueprintAssignable, Category = "Ranking|Event")
-    FOnActionSuccessSignature OnActionCompleted;
+    FOnActionSuccessSignature OnAddCompleted;
+    // UPDATE 사용할 델리게이트
+    UPROPERTY(BlueprintAssignable, Category = "Ranking|Event")
+    FOnActionSuccessSignature OnUpdateCompleted;
+    // DELETE 사용할 델리게이트
+    UPROPERTY(BlueprintAssignable, Category = "Ranking|Event")
+    FOnActionSuccessSignature OnDeleteCompleted;
     // 전체 조회 사용할 델리게이트
     UPROPERTY(BlueprintAssignable, Category = "Ranking|Event")
     FOnGetRankingSignature OnGetRankingCompleted;

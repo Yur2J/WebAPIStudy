@@ -154,7 +154,7 @@ void URankingSubsystem::OnAddGameResultResponse(FHttpRequestPtr Request, FHttpRe
 {
 	if (!bConnectedSuccessfully || !Response.IsValid())
 	{
-		OnActionCompleted.Broadcast(false); // HTTP 통신이 실패했어
+		OnAddCompleted.Broadcast(false); // HTTP 통신이 실패했어
 		return;
 	}
 
@@ -162,7 +162,7 @@ void URankingSubsystem::OnAddGameResultResponse(FHttpRequestPtr Request, FHttpRe
 
 	bool bSuccess = ResponseString.Equals(TEXT("true"), ESearchCase::IgnoreCase); // 서버에 응답이 true 인지 확인합니다.
 
-	OnActionCompleted.Broadcast(true); // HTTP 통신 성공
+	OnAddCompleted.Broadcast(true); // HTTP 통신 성공
 }
 
 void URankingSubsystem::OnGetGameResultsResponse(FHttpRequestPtr Request, FHttpResponsePtr Response, bool bConnectedSuccessfully)
@@ -212,7 +212,6 @@ void URankingSubsystem::OnGetSingleGameResultResponse(FHttpRequestPtr Request, F
 		return;
 	}
 
-
 	FString ResponseString = Response->GetContentAsString();
 
 	if (ResponseString.IsEmpty() || ResponseString.Equals(TEXT("null"), ESearchCase::IgnoreCase)) // 응답이 비엇거나 null 이 반환될경우
@@ -242,7 +241,7 @@ void URankingSubsystem::OnUpdateGameResultResponse(FHttpRequestPtr Request, FHtt
 {
 	if (!bConnectedSuccessfully || !Response.IsValid())
 	{
-		OnActionCompleted.Broadcast(false); // HTTP 통신이 실패했어
+		OnUpdateCompleted.Broadcast(false); // HTTP 통신이 실패했어
 		return;
 	}
 
@@ -250,14 +249,14 @@ void URankingSubsystem::OnUpdateGameResultResponse(FHttpRequestPtr Request, FHtt
 
 	bool bSuccess = ResponseString.Equals(TEXT("true"), ESearchCase::IgnoreCase); // 서버에 응답이 true 인지 확인합니다.
 
-	OnActionCompleted.Broadcast(true); // HTTP 통신 성공
+	OnUpdateCompleted.Broadcast(true); // HTTP 통신 성공
 }
 
 void URankingSubsystem::OnDeleteGameResultResponse(FHttpRequestPtr Request, FHttpResponsePtr Response, bool bConnectedSuccessfully)
 {
 	if (!bConnectedSuccessfully || !Response.IsValid())
 	{
-		OnActionCompleted.Broadcast(false); // HTTP 통신이 실패했어
+		OnDeleteCompleted.Broadcast(false); // HTTP 통신이 실패했어
 		return;
 	}
 
@@ -265,5 +264,5 @@ void URankingSubsystem::OnDeleteGameResultResponse(FHttpRequestPtr Request, FHtt
 
 	bool bSuccess = ResponseString.Equals(TEXT("true"), ESearchCase::IgnoreCase); // 서버에 응답이 true 인지 확인합니다.
 
-	OnActionCompleted.Broadcast(true); // HTTP 통신 성공
+	OnDeleteCompleted.Broadcast(true); // HTTP 통신 성공
 }
